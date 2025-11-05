@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, Link } from "react-router-dom";
-import { useAuth, SignedIn, SignedOut } from "@clerk/clerk-react";
+import { useAuth, SignedIn, SignedOut, UserButton } from "@clerk/react-router";
 import { SignInPage, SignUpPage } from "./auth";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -14,11 +14,9 @@ function Home() {
     <div style={{ padding: 24 }}>
       <h1>Public Home</h1>
       <p><Link to="/dashboard">Go to dashboard</Link></p>
-      <SignedOut>
-        <p>
-          <Link to="/sign-in">Sign in</Link> or <Link to="/sign-up">Sign up</Link>
-        </p>
-      </SignedOut>
+      <p>
+        <Link to="/sign-in">Sign in</Link> or <Link to="/sign-up">Sign up</Link>
+      </p>
     </div>
   );
 }
@@ -28,6 +26,7 @@ function Dashboard() {
     <div style={{ padding: 24 }}>
       <h1>Dashboard</h1>
       <p>Protected content.</p>
+      <UserButton />
     </div>
   );
 }
